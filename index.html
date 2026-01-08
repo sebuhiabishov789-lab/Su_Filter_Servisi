@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tahir Su Filterləri</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <link rel="apple-touch-icon" href="logo.png">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header Panel -->
+        <header class="main-header">
+            <div class="header-left">
+                <div class="brand" style="display: flex; align-items: center;">
+                    <img src="logo.png" alt="Tahir Su Filterləri" style="height: 80px; width: auto;">
+                </div>
+                <button class="btn btn-secondary" id="btnHome">Əsas Səhifə</button>
+                <button class="btn btn-primary" id="btnAddCustomer">
+                    <span class="icon">+</span> Yeni Müştəri
+                </button>
+                <button class="btn btn-secondary relative" id="btnNotifications">
+                    Bildirişlər
+                    <span class="badge" id="notifBadge" style="display:none">0</span>
+                </button>
+                <button class="btn btn-secondary" id="btnReports">Hesabat</button>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-outline" id="btnThemeToggle" style="margin-right: 10px;">🌙</button>
+                <button class="btn btn-secondary" id="btnInstallApp" style="display:none; margin-right:10px">Quraşdır</button>
+                <div class="dropdown">
+                    <button class="btn btn-outline" id="btnExport">İxrac et ▾</button>
+                    <div class="dropdown-content" id="exportDropdown">
+                        <a href="#" data-type="excel">Excel (.xls)</a>
+                        <a href="#" data-type="json">Yaddaş (.json)</a>
+                        <hr style="margin: 5px 0; border: 0; border-top: 1px solid #eee;">
+                        <a href="#" id="btnImport" style="color: #2563eb;">Bərpa et (Restore)</a>
+                        <a href="#" id="btnChangePassword" style="color:#2563eb">Şifrəni dəyiş</a>
+                    </div>
+                    <input type="file" id="importFile" accept=".json,.xls,.csv" style="display: none;">
+                </div>
+            </div>
+        </header>
+
+        <!-- Search Panel -->
+        <div class="search-panel">
+            <input type="text" id="searchInput" placeholder="Müştəri adı, ünvan və ya nömrə ilə axtar..." class="search-input">
+        </div>
+
+        <!-- Main Content Area -->
+        <main id="mainContent">
+            <!-- Customer List View (Home) -->
+            <div id="viewHome" class="view active">
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Müştəri (A.S.A)</th>
+                                <th>Ünvan</th>
+                                <th>Əlaqə</th>
+                                <th>Əməliyyat</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customerTableBody">
+                            <!-- JS ilə dolacaq -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="emptyState" class="empty-state" style="display:none">
+                    Məlumat tapılmadı. Yeni müştəri əlavə edin.
+                </div>
+            </div>
+
+            <!-- Notifications View -->
+            <div id="viewNotifications" class="view">
+                <div class="section-header" style="flex-direction:column; align-items:flex-start; gap:10px">
+                    <div style="display:flex; justify-content:space-between; width:100%; align-items:center">
+                        <h2>Servis vaxtı çatanlar <span id="notifCountDisplay" style="font-size:0.9em; color:var(--danger)"></span></h2>
+                        <button class="btn btn-small" id="btnBackFromNotif">Geri</button>
+                    </div>
+                    <div id="notifStats" style="font-size:0.9rem; color:var(--text-muted); width:100%">
+                        <!-- Statistika bura dolacaq -->
+                    </div>
+                </div>
+                <div class="search-bar" style="margin-bottom: 10px;">
+                    <select id="searchNotification" style="width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem;">
+                        <option value="">Bütün Xidmət Növləri</option>
+                        <option value="filter">Filter</option>
+                        <option value="membran">Membran</option>
+                        <option value="kakos">Kakos (mineral)</option>
+                        <option value="kakos">Kakos (mineral)</option>
+                        <option value="diger">Digər</option>
+                    </select>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Müştəri</th>
+                                <th>Xidmət Növü</th>
+                                <th>Nömrə</th>
+                                <th>Gecikmə</th>
+                                <th>Əməliyyat</th>
+                            </tr>
+                        </thead>
+                        <tbody id="notifTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Reports View -->
+            <div id="viewReports" class="view">
+                <div class="section-header">
+                    <h2>Hesabatlar</h2>
+                    <button class="btn btn-small" id="btnBackFromReport">Geri</button>
+                </div>
+                <div class="report-controls">
+                    <div class="date-range">
+                        <div class="date-field">
+                            <span class="date-icon" style="font-weight:600">Başlama vaxtı</span>
+                            <input type="tel" id="reportStart" placeholder="GG.AA.İİİİ" maxlength="10" class="date-mask">
+                        </div>
+                        <span class="date-sep">—</span>
+                        <div class="date-field">
+                            <span class="date-icon" style="font-weight:600">Bitmə vaxtı</span>
+                            <input type="tel" id="reportEnd" placeholder="GG.AA.İİİİ" maxlength="10" class="date-mask">
+                        </div>
+                        <button class="btn btn-primary" id="btnGenerateReport">Göstər</button>
+                    </div>
+                </div>
+                <div class="stats-cards">
+                    <div class="card">
+                        <h3>Aylıq Qazanc</h3>
+                        <p id="statMonthly">0 ₼</p>
+                    </div>
+                    <div class="card">
+                        <h3>İllik Qazanc</h3>
+                        <p id="statYearly">0 ₼</p>
+                    </div>
+                    <div class="card">
+                        <h3>Seçilmiş Aralıq</h3>
+                        <p id="statRange">0 ₼</p>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Tarix</th>
+                                <th>Müştəri</th>
+                                <th>Xidmət</th>
+                                <th>Məbləğ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="modalAuth" class="modal" style="display:none">
+        <div class="modal-content" style="max-width:420px">
+            <h2 style="margin-bottom:10px">Giriş</h2>
+            <p id="authInfo" style="color:var(--text-muted); margin-bottom:10px"></p>
+            <form id="formAuth">
+                <div class="form-group">
+                    <label id="authLabel">Şifrə</label>
+                    <input type="password" id="authPassword" required placeholder="Şifrə">
+                </div>
+                <div class="form-group" id="authCurrentGroup" style="display:none">
+                    <label>Cari şifrə</label>
+                    <input type="password" id="authPasswordCurrent" placeholder="Cari şifrə">
+                </div>
+                <div class="form-group" id="authConfirmGroup" style="display:none">
+                    <label>Təsdiq et</label>
+                    <input type="password" id="authPasswordConfirm" placeholder="Şifrəni təkrarla">
+                </div>
+                <button type="submit" class="btn btn-primary full-width" id="btnAuthSubmit">Davam et</button>
+            </form>
+        </div>
+    </div>
+    <!-- Add Customer Modal -->
+    <div id="modalCustomer" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Yeni Müştəri</h2>
+            <form id="formCustomer">
+                <input type="hidden" name="customerId" id="customerId">
+                <div class="form-group">
+                    <label>Soyad</label>
+                    <input type="text" name="surname" required>
+                </div>
+                <div class="form-group">
+                    <label>Ad</label>
+                    <input type="text" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label>Ata adı</label>
+                    <input type="text" name="fatherName">
+                </div>
+                <div class="form-group">
+                    <label>Ünvan</label>
+                    <input type="text" name="address" required>
+                </div>
+                <div class="form-group">
+                    <label>Əlaqə nömrəsi</label>
+                    <input type="tel" name="phone" placeholder="050xxxxxxx" required>
+                </div>
+                <div class="form-group">
+                    <label>Xidmətin başlanılma tarixi</label>
+                    <input type="tel" name="startDate" required placeholder="GG.AA.İİİİ" maxlength="10" class="date-mask">
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select name="status">
+                        <option value="active">Aktiv</option>
+                        <option value="inactive">Deaktiv</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Əlavə qeydlər</label>
+                    <textarea name="notes"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary full-width">Yadda saxla</button>
+                <button type="button" id="btnDeleteCustomer" class="btn btn-outline full-width" style="margin-top: 10px; border-color: #ef4444; color: #ef4444; display: none;">Müştərini Sil</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Service Modal -->
+    <div id="modalService" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="serviceModalTitle">Xidmət Göstər</h2>
+            <div class="customer-info-box" id="serviceCustomerInfo"></div>
+            
+            <!-- Tabs inside Service Modal -->
+            <div class="modal-tabs">
+                <button class="tab-btn active" data-tab="newService">Yeni Xidmət</button>
+                <button class="tab-btn" data-tab="serviceHistory">Tarixçə</button>
+            </div>
+
+            <div id="tabNewService" class="tab-content active">
+                <form id="formService">
+                    <input type="hidden" name="customerId" id="serviceCustomerId">
+                    <input type="hidden" name="recordId" id="serviceRecordId">
+                    <div class="form-group">
+                        <label>Xidmətin növü</label>
+                        <select name="serviceType" id="serviceType" required>
+                            <option value="filter">Filter (6 ay)</option>
+                            <option value="membran">Membran (24 ay)</option>
+                            <option value="kakos">Kakos (mineral) (18 ay)</option>
+                            <option value="avadanliq">Avadanlıq</option>
+                            <option value="diger">Digər</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tarix</label>
+                        <div class="date-field">
+                            <span class="date-icon">📅</span>
+                            <input type="tel" name="serviceDate" id="serviceDate" required placeholder="GG.AA.İİİİ" maxlength="10" class="date-mask">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Ödəniş (AZN)</label>
+                        <input type="number" name="payment" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Qeyd</label>
+                        <textarea name="serviceNote"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="recordStatus" name="recordStatus">
+                            <option value="active">Aktiv</option>
+                            <option value="inactive">Deaktiv</option>
+                        </select>
+                    </div>
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-primary">Yadda saxla</button>
+                        <button type="button" id="btnDeleteService" class="btn btn-outline" style="border-color:#ef4444;color:#ef4444;display:none">Xidməti Sil</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="tabServiceHistory" class="tab-content">
+                <div class="history-list" id="serviceHistoryList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Receipt Preview Modal -->
+    <div id="modalReceipt" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <span class="close-modal">&times;</span>
+            <h2>Qəbz Baxışı</h2>
+            
+            <div id="receiptPreviewArea" class="receipt-paper">
+                <!-- Receipt Content Will Be Injected Here -->
+            </div>
+
+            <div class="btn-group mt-2">
+                <button class="btn btn-primary full-width mb-2" id="btnShareReceipt">
+                    📤 Paylaş / WhatsApp
+                </button>
+                <button class="btn btn-secondary full-width" id="btnDownloadReceipt">
+                    💾 Yaddaşda Saxla (Şəkil)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Receipt Print Template (Hidden) -->
+    <div id="printArea" style="display:none"></div>
+
+    <!-- Libraries -->
+    <script src="html2canvas.min.js"></script>
+    
+    <!-- App Logic -->
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js').then(registration => {
+                console.log('SW Registered');
+                
+                registration.onupdatefound = () => {
+                    const installingWorker = registration.installing;
+                    installingWorker.onstatechange = () => {
+                        if (installingWorker.state === 'installed') {
+                            if (navigator.serviceWorker.controller) {
+                                console.log('New content is available; please refresh.');
+                                if (confirm('Proqramın yeni versiyası var. Yeniləmək üçün OK vurun.')) {
+                                    window.location.reload();
+                                }
+                            } else {
+                                console.log('Content is cached for offline use.');
+                            }
+                        }
+                    };
+                };
+            }).catch(err => console.error('SW Error:', err));
+        }
+    </script>
+</body>
+</html>

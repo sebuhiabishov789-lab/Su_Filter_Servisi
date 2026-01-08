@@ -1,0 +1,565 @@
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --secondary: #64748b;
+    --success: #22c55e;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+body.dark-mode {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.5);
+}
+
+/* Dark mode overrides */
+body.dark-mode .data-table th {
+    background: #1e293b;
+    color: #e2e8f0;
+}
+body.dark-mode .data-table tr:hover {
+    background: #334155;
+}
+body.dark-mode .btn-secondary,
+body.dark-mode .btn-outline {
+    background: #1e293b;
+    color: #f8fafc;
+    border-color: #475569;
+}
+body.dark-mode .btn-secondary:hover,
+body.dark-mode .btn-outline:hover {
+    background: #334155;
+}
+body.dark-mode .history-note {
+    background: #334155;
+    color: #e2e8f0;
+}
+body.dark-mode .row-inactive {
+    background-color: #1e293b;
+    opacity: 0.5;
+}
+body.dark-mode .form-group input,
+body.dark-mode .form-group select,
+body.dark-mode .form-group textarea {
+    background: #0f172a;
+    color: #f8fafc;
+    border-color: #475569;
+}
+/* Ensure receipt always stays light for printing/viewing */
+body.dark-mode .receipt-paper {
+    background: white;
+    color: black;
+}
+body.dark-mode .receipt-paper .receipt-brand div {
+    color: black !important;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+.app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* Header */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    background: var(--surface);
+    padding: 1rem;
+    border-radius: 0.5rem;
+    box-shadow: var(--shadow);
+}
+
+.header-left {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn {
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    border: none;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-secondary { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+.btn-secondary:hover { background: #f1f5f9; }
+.btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.btn-small { padding: 0.25rem 0.5rem; font-size: 0.8rem; }
+.btn-danger { background: var(--danger); color: white; }
+.btn-whatsapp { background: #25D366; color: white; text-decoration: none; padding: 0.25rem 0.5rem; border-radius: 0.375rem; font-size: 0.8rem; display: inline-flex; align-items: center; justify-content: center; }
+.btn-whatsapp:hover { background: #128C7E; }
+
+.relative { position: relative; }
+.badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: var(--danger);
+    color: white;
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: 10px;
+}
+
+/* Dropdown */
+.dropdown { position: relative; display: inline-block; }
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    background: var(--surface);
+    min-width: 160px;
+    box-shadow: var(--shadow);
+    border-radius: 0.375rem;
+    z-index: 1;
+    border: 1px solid var(--border);
+}
+.dropdown-content a {
+    color: var(--text);
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+}
+.dropdown:hover .dropdown-content { display: block; }
+.dropdown-content a:hover { background: #f1f5f9; }
+
+/* Search Panel */
+.search-panel { margin-bottom: 1rem; }
+.search-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    box-shadow: var(--shadow);
+}
+
+/* Views */
+.view { display: none; height: 100%; overflow: auto; }
+.view.active { display: block; }
+
+/* Table */
+.table-container {
+    background: var(--surface);
+    border-radius: 0.5rem;
+    box-shadow: var(--shadow);
+    overflow-x: auto;
+}
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.data-table th, .data-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+.data-table th {
+    background: #f8fafc;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+.data-table tr:hover { background: #f8fafc; }
+
+/* Inactive Row Style */
+.row-inactive {
+    background-color: #f1f5f9;
+    opacity: 0.6;
+}
+.row-inactive td {
+    color: var(--text-muted);
+}
+
+/* Modals */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    backdrop-filter: blur(4px);
+}
+.modal-content {
+    background-color: var(--surface);
+    margin: 5% auto;
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+    animation: slideIn 0.3s ease;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+@keyframes slideIn {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+.close-modal {
+    float: right;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    color: var(--text-muted);
+}
+.close-modal:hover { color: var(--text); }
+
+/* Forms */
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; margin-bottom: 0.5rem; font-size: 0.9rem; font-weight: 500; }
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    font-size: 1rem;
+}
+.full-width { width: 100%; }
+
+.date-range {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+    box-shadow: var(--shadow);
+}
+.date-field {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    padding: 0 0.5rem;
+}
+.date-field input {
+    border: none;
+    background: transparent;
+    outline: none;
+    padding: 0.85rem 0;
+    font-size: 1rem;
+    width: 210px;
+}
+.date-icon {
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+.date-sep {
+    color: var(--text-muted);
+    font-weight: 600;
+    padding: 0 0.25rem;
+}
+body.dark-mode .date-range {
+    background: #1e293b;
+    border-color: #475569;
+}
+body.dark-mode .date-field {
+    background: transparent;
+    border-color: #475569;
+}
+body.dark-mode .date-field input {
+    color: var(--text);
+}
+
+/* Tabs inside Modal */
+.modal-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+.tab-btn {
+    padding: 0.5rem 1rem;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+.tab-btn.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+}
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* History List */
+.history-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+.history-item {
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 0;
+}
+.history-item:last-child { border-bottom: none; }
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.25rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+.history-note {
+    font-size: 0.85rem;
+    color: var(--text);
+    margin-top: 0.25rem;
+    background: #f1f5f9;
+    padding: 0.5rem;
+    border-radius: 0.25rem;
+}
+
+/* Modern Receipt Design */
+.receipt-paper {
+    background: white;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+    color: #000;
+    max-width: 350px;
+    margin: 0 auto;
+}
+.receipt-brand {
+    text-align: center;
+    border-bottom: 2px dashed #000;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+.receipt-brand img {
+    max-width: 180px;
+    height: auto;
+    display: block;
+    margin: 0 auto 5px auto;
+}
+.receipt-brand h2 {
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+.receipt-info {
+    font-size: 0.85rem;
+    margin-bottom: 15px;
+}
+.receipt-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+.receipt-label {
+    font-weight: bold;
+    color: #444;
+}
+.receipt-divider {
+    border-top: 1px dashed #000;
+    margin: 15px 0;
+}
+.receipt-total {
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-align: right;
+    margin-top: 10px;
+}
+.receipt-footer {
+    text-align: center;
+    font-size: 0.8rem;
+    margin-top: 20px;
+    color: #666;
+}
+
+/* Helper */
+.text-center { text-align: center; }
+.mt-2 { margin-top: 0.5rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+
+/* Mobile Responsive Design */
+@media (max-width: 768px) {
+    .app-container {
+        padding: 0.5rem;
+    }
+
+    /* Header adjustments */
+    .main-header {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 0.75rem;
+    }
+    .header-left {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        width: 100%;
+    }
+    .brand {
+        justify-content: center;
+        margin-bottom: 0.5rem;
+    }
+    .header-right {
+        display: flex;
+        justify-content: flex-end;
+        width: 100%;
+        border-top: 1px solid var(--border);
+        padding-top: 0.5rem;
+    }
+
+    /* Buttons */
+    .header-left .btn {
+        width: 100%;
+        justify-content: center;
+        padding: 0.75rem;
+    }
+
+    /* Search */
+    .search-panel {
+        margin-top: 0.5rem;
+    }
+
+    /* Card View for Tables */
+    .data-table {
+        display: block;
+    }
+    .data-table thead {
+        display: none;
+    }
+    .data-table tbody {
+        display: block;
+    }
+    .data-table tr {
+        display: block;
+        margin-bottom: 1rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        padding: 1rem;
+    }
+    .data-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid var(--border);
+        text-align: right;
+    }
+    .data-table td:last-child {
+        border-bottom: none;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+    }
+    .data-table td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--text-muted);
+        text-align: left;
+        margin-right: 1rem;
+    }
+    
+    /* Action buttons in cards */
+    .data-table .btn {
+        width: 100%;
+        padding: 0.6rem;
+    }
+}
+
+/* Stats Cards Styling */
+.stats-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.card {
+    background: var(--surface);
+    padding: 1rem;
+    border-radius: 0.5rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    text-align: center;
+}
+
+.card h3 {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.card p {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+/* Mobile Fixes for Report Section */
+@media (max-width: 768px) {
+    .date-range {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+    }
+
+    .date-field {
+        width: 100%;
+        padding: 0.5rem;
+    }
+
+    .date-field input {
+        width: 100%;
+        flex: 1;
+    }
+
+    .date-sep {
+        display: none;
+    }
+
+    .report-controls .btn {
+        width: 100%;
+    }
+}
